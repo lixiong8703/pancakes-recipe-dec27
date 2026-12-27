@@ -16,6 +16,12 @@ def main() -> None:
                   "bubbles pop"):
         assert token in LINE, token
     assert LINE[0].isupper() and LINE.endswith(".") and LINE.count(".") == 1
+    # Entry-specific structure: one semicolon splitting dry/wet, ordered steps.
+    assert len(LINE) == 199 and len(LINE.split()) == 33
+    assert LINE.count(";") == 1 and LINE.count(",") == 11
+    assert LINE.startswith("Mix 250g flour") and LINE.endswith("flip once.")
+    assert LINE.index("250g flour") < LINE.index("300ml buttermilk")
+    assert LINE.index("rest 10min") < LINE.index("bubbles pop")
     out = Path("/output/entry.txt")
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(LINE, encoding="utf-8")
